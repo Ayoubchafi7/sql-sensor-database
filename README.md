@@ -31,3 +31,14 @@ sqlite3 sensors.db < queries.sql
 ## Author
 
 Ayoub Chafi — Applied Artificial Intelligence, specialisation Embedded Systems.
+
+## Architecture
+
+```text
+locations 1--n sensors 1--n measurements
+```
+
+## Compatibility
+
+Schema and queries 1-7 run on SQLite, PostgreSQL and MySQL.
+Query 8 marks the one date expression that differs per database.
