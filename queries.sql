@@ -1,0 +1,37 @@
+-- 1. Average temperature per sensor (JOIN + GROUP BY)
+SELECT s.name AS sensor, l.name AS location,
+       ROUND(AVG(m.temperature), 2) AS avg_temperature,
+       COUNT(*) AS measurements
+FROM measurements m
+JOIN sensors s   ON s.sensor_id = m.sensor_id
+JOIN locations l ON l.location_id = s.location_id
+GROUP BY s.name, l.name
+ORDER BY avg_temperature DESC;
+
+-- 2. Hottest measurement per location
+SELECT l.name AS location, MAX(m.temperature) AS max_temperature
+FROM measurements m
+JOIN sensors s   ON s.sensor_id = m.sensor_id
+JOIN locations l ON l.location_id = s.location_id
+GROUP BY l.name
+ORDER BY max_temperature DESC;
+
+-- 3. Anomaly candidates: temperature above 30 degrees
+SELECT s.name AS sensor, m.measured_at, m.temperature
+FROM measurements m
+JOIN sensors s ON s.sensor_id = m.sensor_id
+WHERE m.temperature > 30
+ORDER BY m.measured_at;
+
+-- 4. Sensors with average humidity below 40 percent (HAVING)
+SELECT s.name AS sensor, ROUND(AVG(m.humidity), 2) AS avg_humidity
+FROM measurements m
+JOIN sensors s ON s.sensor_id = m.sensor_id
+GROUP BY s.name
+HAVING AVG(m.humidity) < 40;
+
+-- 5. Latest measurement of every sensor
+SELECT s.name AS sensor, MAX(m.measured_at) AS last_measurement
+FROM sensors s
+LEFT JOIN measurements m ON m.sensor_id = s.sensor_id
+GROUP BY s.name;
