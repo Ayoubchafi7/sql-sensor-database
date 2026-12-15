@@ -1,0 +1,9 @@
+name: SQL CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y sqlite3
+      - run: sqlite3 test.db < schema.sql && sqlite3 test.db < sample_data.sql && sqlite3 test.db < queries.sql
