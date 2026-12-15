@@ -35,3 +35,17 @@ SELECT s.name AS sensor, MAX(m.measured_at) AS last_measurement
 FROM sensors s
 LEFT JOIN measurements m ON m.sensor_id = s.sensor_id
 GROUP BY s.name;
+
+-- 6. Daily average temperature per sensor
+SELECT s.name AS sensor, DATE(m.measured_at) AS day,
+       ROUND(AVG(m.temperature), 2) AS avg_temperature
+FROM measurements m
+JOIN sensors s ON s.sensor_id = m.sensor_id
+GROUP BY s.name, DATE(m.measured_at)
+ORDER BY day, sensor;
+
+-- 7. Sensors without any measurement
+SELECT s.name AS sensor
+FROM sensors s
+LEFT JOIN measurements m ON m.sensor_id = s.sensor_id
+WHERE m.measurement_id IS NULL;
