@@ -1,0 +1,4 @@
+*.sql linguist-language=SQL
+benchmark_indexes.py linguist-vendored
+
+
