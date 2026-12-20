@@ -1,10 +1,19 @@
 # SQL Sensor Database
 
-Relational database for IoT sensor measurements. It shows schema design
-with primary and foreign keys, joins, aggregation, filtering, views,
-indexes with a measured before/after comparison, and analytics
-queries — the SQL skills used in data-driven and embedded/IoT
-applications.
+Relational database for IoT sensor measurements: schema, joins,
+views and indexes with a measured before/after comparison.
+
+**In 30 seconds:** problem — measurements from many sensors must stay
+queryable as the table grows. Result — on 200,000 generated
+measurements, the hot-readings query drops from 15.15 ms to 0.12 ms
+with an index (median of 15 runs, same result rows). Start —
+`sqlite3 sensors.db < schema.sql`, then `sample_data.sql`,
+`views.sql` and `queries.sql`; benchmark with
+`python3 benchmark_indexes.py`.
+
+**Design decision:** indexes only on columns that real questions
+filter by. Indexes speed up reads but use disk space and slow inserts
+a little, so there is deliberately no index on every column.
 
 ## Schema
 
