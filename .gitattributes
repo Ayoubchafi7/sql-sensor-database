@@ -1,4 +1,4 @@
-*.sql linguist-language=SQL
+*.sql linguist-language=SQL linguist-detectable=true
 benchmark_indexes.py linguist-vendored
 
 
